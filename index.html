@@ -45,6 +45,7 @@
       <a href="#produtos">Produtos</a>
       <a href="#como-encomendar">Como encomendar</a>
       <a class="header-cta" href="https://wa.me/5511930248429" data-whatsapp-generic target="_blank" rel="noopener noreferrer">Fale pelo WhatsApp <span aria-hidden="true">↗</span></a>
+      <button class="header-cta cart-trigger" type="button" data-open-cart aria-haspopup="dialog" aria-controls="cart-dialog">Meu pedido <span class="cart-count" data-cart-count aria-hidden="true">0</span></button>
     </nav>
   </header>
 
@@ -243,6 +244,25 @@
     </section>
   </main>
 
+  <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+    <div class="cart-panel">
+      <header class="cart-header">
+        <div><p class="section-label">SEU PEDIDO</p><h2 id="cart-title">Revise seu carrinho</h2></div>
+        <button class="cart-close" type="button" data-close-cart aria-label="Fechar carrinho">×</button>
+      </header>
+      <p class="cart-empty" id="cart-empty">Seu pedido ainda está vazio. Escolha seus presentes no catálogo.</p>
+      <div class="cart-items" id="cart-items" aria-live="polite"></div>
+      <div class="cart-summary">
+        <div class="cart-subtotal"><span>Subtotal dos produtos</span><strong id="cart-subtotal">R$ 0,00</strong></div>
+        <p class="cart-notice">O subtotal considera somente os produtos. Disponibilidade, prazo, entrega ou retirada e pagamento serão confirmados pelo WhatsApp.</p>
+        <p class="cart-privacy">O carrinho salva apenas produtos e quantidades neste navegador; não guarda dados pessoais ou de pagamento.</p>
+        <a class="cart-checkout is-disabled" id="cart-checkout" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Enviar pedido pelo WhatsApp <span aria-hidden="true">↗</span></a>
+        <button class="cart-clear" type="button" data-clear-cart>Limpar pedido</button>
+      </div>
+    </div>
+  </dialog>
+  <p class="sr-only" id="cart-status" role="status" aria-live="polite"></p>
+
   <footer class="site-footer">
     <a class="brand footer-brand" href="#inicio" aria-label="Voltar ao início">
       <span class="brand-name">ATELIER DO CHOCOLATE</span>
@@ -253,6 +273,6 @@
     <a href="https://wa.me/5511930248429" target="_blank" rel="noopener noreferrer">WhatsApp (11) 93024-8429</a>
   </footer>
 
-  <a class="mobile-whatsapp" href="https://wa.me/5511930248429" data-whatsapp-generic target="_blank" rel="noopener noreferrer" aria-label="Falar com Atelier do Chocolate pelo WhatsApp">Encomendar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+  <button class="mobile-whatsapp cart-trigger" type="button" data-open-cart aria-haspopup="dialog" aria-controls="cart-dialog">Ver meu pedido <span class="cart-count" data-cart-count aria-hidden="true">0</span></button>
 </body>
 </html>
