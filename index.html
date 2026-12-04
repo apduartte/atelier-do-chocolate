@@ -5,19 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f1e7">
   <meta name="description" content="Catálogo de Natal 2026 do Atelier do Chocolate, por Graça Almeida. Conheça 11 presentes artesanais e encomende pelo WhatsApp.">
+
   <meta property="og:type" content="website">
   <meta property="og:title" content="Atelier do Chocolate | Catálogo de Natal 2026">
   <meta property="og:description" content="Presentes artesanais com sabor e carinho. Veja as opções do catálogo e encomende pelo WhatsApp.">
-  <meta property="og:image" content="https://atelier-do-chocolate.vercel.app/assets/produto-011.png">
+  <meta property="og:image" content="https://atelier-do-chocolate.vercel.app/assets/produto-011.jpg">
   <meta property="og:image:alt" content="Guirlanda de brownie artesanal decorada para o Natal">
   <meta property="og:url" content="https://atelier-do-chocolate.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
+
   <title>Atelier do Chocolate | Catálogo de Natal 2026</title>
   <link rel="canonical" href="https://atelier-do-chocolate.vercel.app/">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Cards: foto inteira em cima, texto embaixo, 2 por linha */
+    .product-list {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 28px !important;
+    }
+    @media (min-width: 900px) {
+      .product-list {
+        grid-template-columns: repeat(2, 1fr) !important;
+        max-width: 1200px;
+        margin-inline: auto;
+      }
+    }
+    .product-card {
+      display: flex !important;
+      flex-direction: column !important;
+      overflow: hidden;
+    }
+    .product-card .product-visual {
+      position: relative;
+      padding: 0 !important;
+      min-height: 0 !important;
+      height: auto !important;
+      display: block !important;
+    }
+    .product-card .product-visual img {
+      position: static !important;
+      display: block;
+      width: 100% !important;
+      height: auto !important;
+      max-width: none !important;
+      object-fit: contain !important;
+      border-radius: 0 !important;
+    }
+    .product-card .product-visual .option-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+    }
+    .product-card .product-copy {
+      padding: 28px 32px 32px !important;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .product-card .product-copy .price { margin-top: auto; }
+    /* Descrição mais legível */
+    .product-desc { color: #5a4034 !important; font-size: 1rem !important; line-height: 1.6 !important; }
+    .product-note { color: #6b4e3d !important; }
+    /* Moldura dourada padrão nas fotos */
+    .product-card .product-visual { padding: 14px 14px 0 !important; background: transparent; }
+    .product-card .product-visual img {
+      border: 6px solid #c9a15a !important;
+      border-radius: 18px !important;
+      box-shadow: 0 6px 18px rgba(74,44,32,.12);
+    }
+    .product-card .product-visual .option-tag { top: 24px; left: 24px; }
+  </style>
+
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -32,24 +96,33 @@
   </script>
   <script src="app.js" defer></script>
 </head>
+
 <body>
   <a class="skip-link" href="#produtos">Pular para os produtos</a>
 
+  <!-- ===== CABEÇALHO ===== -->
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Atelier do Chocolate by Graça Almeida — início">
       <span class="brand-name">ATELIER DO CHOCOLATE</span>
       <span class="brand-signature">by Graça Almeida</span>
       <span class="brand-tagline">CHOCOLATES ARTESANAIS · PRESENTES · EXPERIÊNCIAS</span>
     </a>
+
     <nav class="main-nav" aria-label="Navegação principal">
       <a href="#produtos">Produtos</a>
       <a href="#como-encomendar">Como encomendar</a>
-      <a class="header-cta" href="https://wa.me/5511930248429" data-whatsapp-generic target="_blank" rel="noopener noreferrer">Fale pelo WhatsApp <span aria-hidden="true">↗</span></a>
-      <button class="header-cta cart-trigger" type="button" data-open-cart aria-haspopup="dialog" aria-controls="cart-dialog">Meu pedido <span class="cart-count" data-cart-count aria-hidden="true">0</span></button>
+      <a class="header-cta" href="https://wa.me/5511930248429" data-whatsapp-generic target="_blank" rel="noopener noreferrer">
+        Fale pelo WhatsApp <span aria-hidden="true">↗</span>
+      </a>
+      <button class="header-cta cart-trigger" type="button" data-open-cart aria-haspopup="dialog" aria-controls="cart-dialog">
+        Meu pedido <span class="cart-count" data-cart-count aria-hidden="true">0</span>
+      </button>
     </nav>
   </header>
 
   <main id="inicio">
+
+    <!-- ===== DESTAQUE ===== -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow">COLEÇÃO DE NATAL · 2026</p>
@@ -58,12 +131,14 @@
         <a class="button button-primary" href="#produtos">Conheça os 11 presentes <span aria-hidden="true">↓</span></a>
         <p class="hero-note">Encomendas diretamente com Graça Almeida</p>
       </div>
+
       <figure class="hero-photo">
-        <img src="assets/produto-011.png" alt="Guirlanda de brownie artesanal decorada para o Natal" fetchpriority="high">
-        <figcaption>Feito à mão para presentear com afeto</figcaption>
+        <img src="assets/logo-selo.png" alt="Selo do Atelier do Chocolate by Graça Almeida" fetchpriority="high">
+        <figcaption>Chocolates artesanais by Graça Almeida</figcaption>
       </figure>
     </section>
 
+    <!-- ===== CATÁLOGO ===== -->
     <section class="catalog-section" id="produtos" aria-labelledby="catalog-title">
       <div class="section-heading">
         <div>
@@ -75,6 +150,8 @@
       </div>
 
       <div class="product-list">
+
+        <!-- Opção 001 -->
         <article class="product-card" data-option="001" data-name="Barra com Confeitos de Chocolate" data-price="25">
           <div class="product-visual">
             <span class="option-tag">OPÇÃO 001</span>
@@ -88,6 +165,7 @@
           </div>
         </article>
 
+        <!-- Opção 002 -->
         <article class="product-card" data-option="002" data-name="Barra com Flakes de Chocolate" data-price="25">
           <div class="product-visual">
             <span class="option-tag">OPÇÃO 002</span>
@@ -102,6 +180,7 @@
           </div>
         </article>
 
+        <!-- Opção 003 -->
         <article class="product-card" data-option="003" data-name="Barra Crocante de Nozes e Castanha de Caju" data-price="30">
           <div class="product-visual">
             <span class="option-tag">OPÇÃO 003</span>
@@ -115,6 +194,7 @@
           </div>
         </article>
 
+        <!-- Opção 004 -->
         <article class="product-card" data-option="004" data-name="Kit Momento Relaxar" data-price="53">
           <div class="product-visual">
             <span class="option-tag">OPÇÃO 004</span>
@@ -122,16 +202,17 @@
           </div>
           <div class="product-copy">
             <h3 class="product-title">Kit Momento Relaxar</h3>
-            <p class="product-desc">Uma pausa completa para desacelerar. O kit reúne 2 cápsulas artesanais de chocolate meio amargo com cardamomo e canela, e 1 cápsula de chá adoçado com eritritol, hibisco, casca de laranja desidratada, gengibre e rosa branca. Também inclui 2 barrinhas meio amargas com amêndoas crocantes, de 40 g cada.</p>
+            <p class="product-desc">Uma pausa completa para desacelerar. O kit reúne 4 cápsulas de chocolate ao leite. Sabor: Explosão de amor (leite em pó, morango em pó, capuccino em pó e raspa de chocolate em branco) 02 barrinhas de chocolate meio amargo com amêndoas crocantes.</p>
             <p class="price">R$ 53,00</p>
             <a class="order-button" href="https://wa.me/5511930248429" data-product-order>Encomendar esta opção <span aria-hidden="true">↗</span></a>
           </div>
         </article>
 
+        <!-- Opção 005 -->
         <article class="product-card" data-option="005" data-name="Kit Hora do Cappuccino" data-price="70">
           <div class="product-visual">
             <span class="option-tag">OPÇÃO 005</span>
-            <img src="assets/produto-005.png" alt="Kit Hora do Cappuccino com cápsulas e mini barrinhas" loading="lazy">
+            <img src="assets/produto-005.jpg" alt="Kit Hora do Cappuccino com cápsulas e mini barrinhas" loading="lazy">
           </div>
           <div class="product-copy">
             <h3 class="product-title">Kit Hora do Cappuccino</h3>
@@ -141,6 +222,7 @@
           </div>
         </article>
 
+        <!-- Opção 006 -->
         <article class="product-card" data-option="006" data-name="Kit Árvore de Natal" data-price="80">
           <div class="product-visual">
             <span class="option-tag">OPÇÃO 006</span>
@@ -148,12 +230,13 @@
           </div>
           <div class="product-copy">
             <h3 class="product-title">Kit Árvore de Natal</h3>
-            <p class="product-desc">O kit mais natalino da coleção! São 5 cápsulas de cappuccino com chocolate, de 16 g cada, nos sabores Brigadeiro, Cardamomo com Canela e Explosão de Amor. Acompanha 4 bombons inspirados no chocolate Alpino. Vem em caixa de Natal decorada, pronta para presentear.</p>
+            <p class="product-desc">O kit mais natalino da coleção! São 5 cápsulas de cappuccino com chocolate, de 16 gramas cada, nos sabores Brigadeiro, Cardamomo com Canela e Explosão de Amor. Acompanha 4 bombons inspirados no chocolate Alpino. Vem em caixa de Natal decorada, pronta para presentear.</p>
             <p class="price">R$ 80,00</p>
             <a class="order-button" href="https://wa.me/5511930248429" data-product-order>Encomendar esta opção <span aria-hidden="true">↗</span></a>
           </div>
         </article>
 
+        <!-- Opção 007 -->
         <article class="product-card" data-option="007" data-name="Kit Barras Gourmet" data-price="95">
           <div class="product-visual">
             <span class="option-tag">OPÇÃO 007</span>
@@ -161,20 +244,21 @@
           </div>
           <div class="product-copy">
             <h3 class="product-title">Kit Barras Gourmet</h3>
-            <p class="product-desc">O presente certo para impressionar neste Natal! 1 barra ao leite crocante com praliné de castanhas (70 g); 1 barra meio amarga com amêndoas, nozes e passas (70 g); e 2 tabletes de chocolate branco com cereja e nozes (20 g cada). Vem em caixa de Natal decorada, pronta para presentear.</p>
+            <p class="product-desc">O presente certo para impressionar neste Natal! 1 barra de chocolate meio amargo com amêndoas, nozes e passas (70 gramas); 02 tabletes de chocolate branco: 1 barra sabor cereja e 1 barra sabor nozes crocante. Vem em caixa de Natal decorada, pronta para presentear.</p>
             <p class="price">R$ 95,00</p>
             <a class="order-button" href="https://wa.me/5511930248429" data-product-order>Encomendar esta opção <span aria-hidden="true">↗</span></a>
           </div>
         </article>
 
-        <article class="product-card" data-option="008" data-name="Kit Lanche Chá & Cappuccino" data-price="130">
+        <!-- Opção 008 -->
+        <article class="product-card" data-option="008" data-name="Kit Lanche Chá &amp; Cappuccino" data-price="130">
           <div class="product-visual">
             <span class="option-tag">OPÇÃO 008</span>
             <img src="assets/foto-kit-cappuccino.jpg" alt="Kit Lanche Chá e Cappuccino em caixa branca decorada" loading="lazy">
           </div>
           <div class="product-copy">
             <h3 class="product-title">Kit Lanche Chá &amp; Cappuccino</h3>
-            <p class="product-desc">O lanche da tarde ganha um toque especial. Contém 2 cápsulas de chá adoçado com eritritol, com rosas brancas, jasmim e melissa (35 g); 4 cápsulas de cappuccino nos sabores Brigadeiro e Avelã com chocolate; e 2 barrinhas de chocolate meio amargo com amêndoas crocantes (40 g cada).</p>
+            <p class="product-desc">O lanche da tarde ganha um toque especial. Contém 2 cápsulas de chá adoçado com eritritol, com rosas brancas, jasmim e melissa (35 gramas); 4 cápsulas de cappuccino nos sabores Brigadeiro e Avelã com chocolate; e 2 barrinhas de chocolate meio amargo com amêndoas crocantes (40 gramas cada).</p>
             <details class="product-note">
               <summary>Ver modo de preparo</summary>
               <p>Chá: dissolva a cápsula em 120 ml de água quente. Não adicione açúcar. Cappuccino: dissolva a cápsula em 120 ml de leite quente e aproveite.</p>
@@ -184,6 +268,7 @@
           </div>
         </article>
 
+        <!-- Opção 009 -->
         <article class="product-card" data-option="009" data-name="Kit Presente Especial" data-price="163">
           <div class="product-visual">
             <span class="option-tag">OPÇÃO 009</span>
@@ -197,24 +282,26 @@
           </div>
         </article>
 
+        <!-- Opção 010 -->
         <article class="product-card" data-option="010" data-name="Bombom Artístico Coco Chique" data-price="170">
           <div class="product-visual">
             <span class="option-tag">OPÇÃO 010</span>
-            <img src="assets/produto-010.png" alt="Caixa com 12 Bombons Artísticos Coco Chique" loading="lazy">
+            <img src="assets/produto-010.jpg" alt="Caixa com 12 Bombons Artísticos Coco Chique" loading="lazy">
           </div>
           <div class="product-copy">
             <h3 class="product-title">Bombom Artístico Coco Chique</h3>
-            <p class="product-desc">Cada bombom é uma pequena obra de arte! Chocolate branco com recheio de coco crocante, gel de licor de anis-estrelado e uva-passa. São 12 bombons de 20 g, cada um com decoração diferente, em caixa com decoração de Natal.</p>
+            <p class="product-desc">Cada bombom é uma pequena obra de arte! Chocolate branco com recheio de coco crocante, gel de licor de anis-estrelado e uva-passa. São 12 bombons de 20 gramas, cada um com decoração diferente, em caixa com decoração de Natal.</p>
             <p class="product-note">Contém álcool.</p>
             <p class="price">R$ 170,00</p>
             <a class="order-button" href="https://wa.me/5511930248429" data-product-order>Encomendar esta opção <span aria-hidden="true">↗</span></a>
           </div>
         </article>
 
+        <!-- Opção 011 -->
         <article class="product-card" data-option="011" data-name="Guirlanda de Natal" data-price="30">
           <div class="product-visual">
             <span class="option-tag">OPÇÃO 011</span>
-            <img src="assets/produto-011.png" alt="Guirlanda de brownie decorada com frutas e nozes para o Natal" loading="lazy">
+            <img src="assets/produto-011.jpg" alt="Guirlanda de brownie decorada com frutas e nozes para o Natal" loading="lazy">
           </div>
           <div class="product-copy">
             <h3 class="product-title">Guirlanda de Natal</h3>
@@ -224,45 +311,97 @@
             <a class="order-button" href="https://wa.me/5511930248429" data-product-order>Encomendar esta opção <span aria-hidden="true">↗</span></a>
           </div>
         </article>
+
+
       </div>
+
+      <!-- Atenção: validade e prazos -->
+      <aside class="info-card" aria-labelledby="info-title" style="margin:48px auto 0;max-width:1100px;background:#fffdf8;border:1px solid #d9c3a0;border-radius:24px;padding:40px 44px;box-shadow:0 10px 30px rgba(74,44,32,.08);">
+        <p class="eyebrow" style="margin:0 0 8px;color:#a07a3c;letter-spacing:.14em;font-size:.8rem;font-weight:700;">ATENÇÃO</p>
+        <h3 id="info-title" class="product-title" style="margin:0 0 8px;">Validade e prazos de Natal</h3>
+        <p style="margin:0 0 28px;color:#6b5548;">Produção artesanal, com ingredientes selecionados. Confira a validade de cada produto:</p>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:28px;">
+          <div style="background:#f7f1e7;border-radius:16px;padding:20px;text-align:center;"><strong style="display:block;font-family:'Playfair Display',serif;font-size:1.6rem;color:#4a2c20;">6 meses</strong><span style="color:#6b5548;">Chocolate artístico e chocolate puro</span></div>
+          <div style="background:#f7f1e7;border-radius:16px;padding:20px;text-align:center;"><strong style="display:block;font-family:'Playfair Display',serif;font-size:1.6rem;color:#4a2c20;">60 dias</strong><span style="color:#6b5548;">Cápsulas</span></div>
+          <div style="background:#f7f1e7;border-radius:16px;padding:20px;text-align:center;"><strong style="display:block;font-family:'Playfair Display',serif;font-size:1.6rem;color:#4a2c20;">30 dias</strong><span style="color:#6b5548;">Barras</span></div>
+          <div style="background:#f7f1e7;border-radius:16px;padding:20px;text-align:center;"><strong style="display:block;font-family:'Playfair Display',serif;font-size:1.6rem;color:#4a2c20;">7 dias</strong><span style="color:#6b5548;">Brownie</span></div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid #e8dcc8;padding-top:24px;">
+          <p style="margin:0;color:#4a2c20;font-size:1.05rem;"><strong>Garanta já o seu!</strong> Pedidos grandes até <strong>17/12</strong> e pedidos menores até <strong>20/12</strong>.</p>
+          <a class="order-button" href="https://wa.me/5511930248429" target="_blank" rel="noopener noreferrer" style="width:auto;white-space:nowrap;">Encomendar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
     </section>
 
+    <!-- ===== COMO ENCOMENDAR ===== -->
     <section class="how-section" id="como-encomendar" aria-labelledby="how-title">
       <div class="how-copy">
         <p class="eyebrow">PEDIDOS PELO WHATSAPP</p>
         <h2 id="how-title">Seu presente começa com uma conversa.</h2>
         <p>Escolha uma opção e toque em “Encomendar”. A mensagem já indica o produto escolhido.</p>
       </div>
-      <a class="button button-light" href="https://wa.me/5511930248429" data-whatsapp-generic target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+      <a class="button button-light" href="https://wa.me/5511930248429" data-whatsapp-generic target="_blank" rel="noopener noreferrer">
+        Falar pelo WhatsApp <span aria-hidden="true">↗</span>
+      </a>
     </section>
 
+    <!-- ===== INFORMAÇÕES ===== -->
     <section class="confirm-section" aria-labelledby="confirm-title">
-      <h2 id="confirm-title">Informações para confirmar</h2>
-      <p>Disponibilidade e prazo para encomendas: <strong>[CONFIRMAR]</strong></p>
-      <p>Entrega ou retirada: <strong>[CONFIRMAR]</strong></p>
-      <p>Formas de pagamento: <strong>[CONFIRMAR]</strong></p>
+      <h2 id="confirm-title">Entrega e pagamento</h2>
+      <p>Prazo para encomendas: <strong>pedidos grandes até 17/12 e pedidos menores até 20/12</strong></p>
+      <div>
+        <p><strong>Entrega ou retirada</strong></p>
+        <ul>
+          <li><strong>Retirada grátis</strong> na Vila Prudente, com horário combinado.</li>
+          <li><strong>Entrega por motoboy</strong> em São Paulo e no ABC, a partir de R$ 12,00. O valor é calculado pelo CEP no WhatsApp.</li>
+        </ul>
+      </div>
+      <div>
+        <p><strong>Formas de pagamento</strong></p>
+        <ul>
+          <li><strong>PIX</strong>: rápido e prático, com a chave enviada pelo WhatsApp na confirmação do pedido.</li>
+          <li><strong>Cartão de crédito</strong>: condições confirmadas pelo WhatsApp.</li>
+        </ul>
+        <p>O pedido é confirmado após o pagamento.</p>
+      </div>
     </section>
+
   </main>
 
+  <!-- ===== CARRINHO ===== -->
   <dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
     <div class="cart-panel">
       <header class="cart-header">
-        <div><p class="section-label">SEU PEDIDO</p><h2 id="cart-title">Revise seu carrinho</h2></div>
+        <div>
+          <p class="section-label">SEU PEDIDO</p>
+          <h2 id="cart-title">Revise seu carrinho</h2>
+        </div>
         <button class="cart-close" type="button" data-close-cart aria-label="Fechar carrinho">×</button>
       </header>
+
       <p class="cart-empty" id="cart-empty">Seu pedido ainda está vazio. Escolha seus presentes no catálogo.</p>
       <div class="cart-items" id="cart-items" aria-live="polite"></div>
+
       <div class="cart-summary">
-        <div class="cart-subtotal"><span>Subtotal dos produtos</span><strong id="cart-subtotal">R$ 0,00</strong></div>
+        <div class="cart-subtotal">
+          <span>Subtotal dos produtos</span>
+          <strong id="cart-subtotal">R$ 0,00</strong>
+        </div>
         <p class="cart-notice">O subtotal considera somente os produtos. Disponibilidade, prazo, entrega ou retirada e pagamento serão confirmados pelo WhatsApp.</p>
         <p class="cart-privacy">O carrinho salva apenas produtos e quantidades neste navegador; não guarda dados pessoais ou de pagamento.</p>
-        <a class="cart-checkout is-disabled" id="cart-checkout" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Enviar pedido pelo WhatsApp <span aria-hidden="true">↗</span></a>
+        <a class="cart-checkout is-disabled" id="cart-checkout" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">
+          Enviar pedido pelo WhatsApp <span aria-hidden="true">↗</span>
+        </a>
         <button class="cart-clear" type="button" data-clear-cart>Limpar pedido</button>
       </div>
     </div>
   </dialog>
+
   <p class="sr-only" id="cart-status" role="status" aria-live="polite"></p>
 
+  <!-- ===== RODAPÉ ===== -->
   <footer class="site-footer">
     <a class="brand footer-brand" href="#inicio" aria-label="Voltar ao início">
       <span class="brand-name">ATELIER DO CHOCOLATE</span>
@@ -273,6 +412,8 @@
     <a href="https://wa.me/5511930248429" target="_blank" rel="noopener noreferrer">WhatsApp (11) 93024-8429</a>
   </footer>
 
-  <button class="mobile-whatsapp cart-trigger" type="button" data-open-cart aria-haspopup="dialog" aria-controls="cart-dialog">Ver meu pedido <span class="cart-count" data-cart-count aria-hidden="true">0</span></button>
+  <button class="mobile-whatsapp cart-trigger" type="button" data-open-cart aria-haspopup="dialog" aria-controls="cart-dialog">
+    Ver meu pedido <span class="cart-count" data-cart-count aria-hidden="true">0</span>
+  </button>
 </body>
 </html>
