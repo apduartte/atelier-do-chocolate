@@ -232,12 +232,13 @@ summary:focus-visible {
 
 .hero-photo img {
   width: 100%;
-  aspect-ratio: 5 / 4;
+  height: auto;
+  aspect-ratio: auto;
   border: 10px solid var(--paper);
   border-radius: 180px 180px 20px 20px;
   background: var(--champagne-deep);
   box-shadow: var(--shadow);
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .hero-photo figcaption {
@@ -657,7 +658,7 @@ summary:focus-visible {
   }
 
   .hero-photo img {
-    aspect-ratio: 1 / 1;
+    aspect-ratio: auto;
     border-radius: 145px 145px 17px 17px;
   }
 
