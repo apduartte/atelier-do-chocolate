@@ -443,6 +443,23 @@ summary:focus-visible {
   line-height: 1.7;
 }
 
+.product-detail-link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 7px;
+  margin: -8px 0 18px;
+  color: var(--cocoa);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.product-detail-link:hover {
+  color: var(--cocoa-soft);
+}
+
 .product-note {
   width: 100%;
   margin: 0 0 12px;

@@ -1,0 +1,46 @@
+.product-page .site-header { min-height: 82px; }
+.product-page .main-nav { display: flex; }
+.product-page .product-page-main { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+.product-page .breadcrumbs { padding: 22px 0 18px; color: var(--muted); font-size: 14px; }
+.product-page .breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.product-page .breadcrumbs li + li::before { margin-right: 8px; color: var(--gold); content: "/"; }
+.product-page .breadcrumbs a { color: var(--cocoa); font-weight: 700; text-underline-offset: 3px; }
+.product-page .product-detail { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(28px, 5vw, 64px); align-items: start; padding: 12px 0 72px; }
+.product-page .product-detail-visual { position: sticky; top: 104px; overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: var(--champagne); box-shadow: var(--shadow); }
+.product-page .product-detail-visual img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: contain; }
+.product-page .product-detail-copy { padding: 12px 0; }
+.product-page .product-eyebrow { margin: 0 0 10px; color: #806333; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.product-page h1 { margin: 0; color: var(--cocoa); font: 600 clamp(32px, 4.4vw, 52px) / 1.12 var(--serif); letter-spacing: -.02em; }
+.product-page .product-lead { margin: 18px 0 26px; color: var(--muted); font-size: clamp(17px, 2vw, 20px); line-height: 1.65; }
+.product-page .product-details { margin: 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+.product-page .product-details h2, .product-page .product-how-to h2 { margin: 0 0 14px; color: var(--cocoa); font: 600 22px / 1.3 var(--serif); }
+.product-page .product-details ul, .product-page .product-how-to ol { display: grid; gap: 10px; margin: 0; padding-left: 22px; color: #594b42; line-height: 1.65; }
+.product-page .product-details li::marker, .product-page .product-how-to li::marker { color: var(--gold); font-weight: 700; }
+.product-page .product-highlight, .product-page .product-warning, .product-page .product-choice-note { margin: 16px 0 0; padding: 14px 16px; border-radius: 14px; background: var(--champagne); color: var(--cocoa); line-height: 1.6; }
+.product-page .product-warning { border: 1px solid #b87951; background: #fff7ee; font-weight: 700; }
+.product-page .product-choice-note { border-left: 4px solid var(--gold); }
+.product-page .product-preparation { margin-top: 18px; padding: 18px 20px; border-radius: 16px; background: #f5efe5; }
+.product-page .product-preparation h2 { margin: 0 0 10px; color: var(--cocoa); font: 600 20px / 1.3 var(--serif); }
+.product-page .product-preparation p { margin: 8px 0 0; color: #594b42; line-height: 1.65; }
+.product-page .product-price { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin: 24px 0 8px; padding-top: 18px; border-top: 1px solid var(--line); }
+.product-page .product-price span { color: var(--muted); font-size: 14px; }
+.product-page .product-price strong { color: var(--cocoa); font: 700 32px / 1.2 var(--serif); }
+.product-page .product-detail .order-button { margin-top: 14px; text-decoration: none; }
+.product-page .product-how-to { margin: 0 0 54px; padding: clamp(22px, 4vw, 36px); border-radius: 22px; background: var(--champagne); }
+.product-page .product-how-to p { margin: 0 0 14px; color: var(--muted); }
+.product-page .product-page-footer { justify-content: space-between; }
+.product-page .product-page-footer p { margin: 0; color: var(--muted); font-size: 14px; }
+.product-page .product-page-footer .brand { text-decoration: none; }
+@media (max-width: 760px) {
+  .product-page .site-header { position: relative; min-height: 0; justify-content: center; padding: 12px 14px; }
+  .product-page .main-nav { display: none; }
+  .product-page .product-page-main { width: min(calc(100% - 28px), 600px); }
+  .product-page .breadcrumbs { padding: 16px 0 12px; font-size: 13px; }
+  .product-page .product-detail { grid-template-columns: 1fr; gap: 18px; padding: 8px 0 42px; }
+  .product-page .product-detail-visual { position: static; border-radius: 18px; }
+  .product-page .product-detail-copy { padding: 4px 0 0; }
+  .product-page .product-details { padding: 20px 18px; }
+  .product-page .product-detail .order-button { min-height: 56px; }
+  .product-page .product-how-to { margin-bottom: 38px; }
+  .product-page .product-page-footer { flex-direction: column; text-align: center; }
+}
