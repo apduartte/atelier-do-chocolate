@@ -22,7 +22,10 @@
           option: card.dataset.option,
           name: card.dataset.name,
           price: Number(card.dataset.price),
-          image: card.querySelector("img")?.getAttribute("src") || "",
+          image:
+            card.querySelector("img")?.dataset.cartSrc ||
+            card.querySelector("img")?.getAttribute("src") ||
+            "",
           variantLabel: variantControl?.dataset.variantLabel || "",
           variants: variantControl
             ? [...variantControl.options].map((option) => option.value).filter(Boolean)
@@ -91,18 +94,18 @@
   }
 
   function updateCampaignContent() {
-    const pageTitle = `Atelier do Chocolate | ${campaignTitle}`;
+    const pageTitle = `Chocolates artesanais de Natal ${campaign.year} | Atelier do Chocolate`;
     document.title = pageTitle;
 
     const metadata = [
       [
         'meta[name="description"]',
-        `${campaignTitle} do Atelier do Chocolate, por Graça Almeida. Conheça 11 presentes artesanais e encomende pelo WhatsApp.`,
+        `Catálogo de Natal ${campaign.year} do Atelier do Chocolate, com barras e kits artesanais sob encomenda em São Paulo e ABC Paulista. Veja 11 opções e peça pelo WhatsApp.`,
       ],
       ['meta[property="og:title"]', pageTitle],
       [
         'meta[property="og:description"]',
-        `Presentes artesanais com sabor e carinho. Veja as opções do ${campaignTitle} e encomende pelo WhatsApp.`,
+        `Conheça 11 chocolates e kits artesanais de Natal, sob encomenda em São Paulo e ABC Paulista. Consulte preços e peça pelo WhatsApp.`,
       ],
     ];
     metadata.forEach(([selector, content]) => {
@@ -126,7 +129,7 @@
     if (structuredData) {
       try {
         const storeData = JSON.parse(structuredData.textContent);
-        storeData.description = `Presentes artesanais com sabor e carinho. ${campaignTitle}.`;
+        storeData.description = `Chocolates artesanais e presentes do catálogo de Natal ${campaign.year}, sob encomenda em São Paulo e no ABC Paulista.`;
         structuredData.textContent = JSON.stringify(storeData);
       } catch {
         // Keep the static structured data if it cannot be parsed.

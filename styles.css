@@ -43,9 +43,14 @@ a {
 }
 
 a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
 summary:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 4px;
+  outline: 3px solid var(--cocoa);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--paper);
 }
 
 .skip-link {
@@ -1066,8 +1071,9 @@ summary:focus-visible {
 
 .product-choice select:focus-visible,
 .cart-line-choice select:focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 2px;
+  outline: 3px solid var(--cocoa);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--paper);
 }
 
 .cart-line-choice {
