@@ -80,6 +80,25 @@
       box-shadow: 0 6px 18px rgba(74,44,32,.12);
     }
     .product-card .product-visual .option-tag { top: 24px; left: 24px; }
+    /* Ajustes responsivos (celular) */
+    .product-card, .product-card * { box-sizing: border-box; }
+    .product-card .product-visual {
+      aspect-ratio: auto !important;
+      max-height: none !important;
+      flex: 0 0 auto !important;
+    }
+    .product-card .product-visual img { aspect-ratio: auto !important; }
+    @media (max-width: 700px) {
+      .product-list { gap: 20px !important; padding-inline: 0 !important; }
+      .product-card { grid-template-columns: 1fr !important; }
+      .product-card .product-visual { padding: 10px 10px 0 !important; }
+      .product-card .product-visual img { border-width: 4px !important; border-radius: 14px !important; }
+      .product-card .product-visual .option-tag { top: 18px; left: 18px; }
+      .product-card .product-copy { padding: 18px 18px 22px !important; position: relative; z-index: 1; }
+      .product-desc { font-size: .95rem !important; }
+      .info-card { padding: 24px 18px !important; margin-top: 32px !important; }
+      .info-card .order-button { white-space: normal !important; width: 100% !important; text-align: center; }
+    }
   </style>
 
   <script type="application/ld+json">
@@ -240,7 +259,7 @@
         <article class="product-card" data-option="007" data-name="Kit Barras Gourmet" data-price="95">
           <div class="product-visual">
             <span class="option-tag">OPÇÃO 007</span>
-            <img src="assets/produto-007.png" alt="Kit Barras Gourmet com chocolates variados em caixa de Natal" loading="lazy">
+            <img src="assets/produto-007.jpg" alt="Kit Barras Gourmet com chocolates variados em caixa de Natal" loading="lazy">
           </div>
           <div class="product-copy">
             <h3 class="product-title">Kit Barras Gourmet</h3>
@@ -254,7 +273,7 @@
         <article class="product-card" data-option="008" data-name="Kit Lanche Chá &amp; Cappuccino" data-price="130">
           <div class="product-visual">
             <span class="option-tag">OPÇÃO 008</span>
-            <img src="assets/foto-kit-cappuccino.jpg" alt="Kit Lanche Chá e Cappuccino em caixa branca decorada" loading="lazy">
+            <img src="assets/produto-008.jpg" alt="Kit Lanche Chá e Cappuccino em caixa branca decorada" loading="lazy">
           </div>
           <div class="product-copy">
             <h3 class="product-title">Kit Lanche Chá &amp; Cappuccino</h3>
