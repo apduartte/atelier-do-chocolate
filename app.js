@@ -5,15 +5,22 @@
   const storageKey = "atelier-natal-2026-cart";
   const cards = [...document.querySelectorAll(".product-card[data-option]")];
   const products = new Map(
-    cards.map((card) => [
-      card.dataset.option,
-      {
-        option: card.dataset.option,
-        name: card.dataset.name,
-        price: Number(card.dataset.price),
-        image: card.querySelector("img")?.getAttribute("src") || "",
-      },
-    ]),
+    cards.map((card) => {
+      const variantControl = card.querySelector("[data-product-variant]");
+      return [
+        card.dataset.option,
+        {
+          option: card.dataset.option,
+          name: card.dataset.name,
+          price: Number(card.dataset.price),
+          image: card.querySelector("img")?.getAttribute("src") || "",
+          variantLabel: variantControl?.dataset.variantLabel || "",
+          variants: variantControl
+            ? [...variantControl.options].map((option) => option.value).filter(Boolean)
+            : [],
+        },
+      ];
+    }),
   );
   const dialog = document.getElementById("cart-dialog");
   const itemList = document.getElementById("cart-items");
@@ -21,19 +28,41 @@
   const subtotalOutput = document.getElementById("cart-subtotal");
   const checkoutLink = document.getElementById("cart-checkout");
   const statusMessage = document.getElementById("cart-status");
+  const choiceWarning = document.getElementById("cart-choice-warning");
   const cart = loadCart();
 
   function loadCart() {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
-      return Object.fromEntries(
-        Object.entries(saved).filter(
-          ([option, quantity]) =>
-            products.has(option) && Number.isInteger(quantity) && quantity > 0,
-        ),
-      );
+      let savedEntries = [];
+      if (Array.isArray(saved)) {
+        savedEntries = saved;
+      } else if (saved && typeof saved === "object") {
+        savedEntries = Object.entries(saved).map(([option, quantity]) => ({
+          option,
+          quantity,
+        }));
+      }
+      const loaded = [];
+
+      savedEntries.forEach((entry) => {
+        if (!entry || typeof entry !== "object") return;
+        const option = String(entry.option || "");
+        const product = products.get(option);
+        const quantity = entry.quantity;
+        if (!product || !Number.isInteger(quantity) || quantity <= 0) return;
+
+        const variant = product.variants.includes(entry.variant) ? entry.variant : "";
+        const existing = loaded.find(
+          (item) => item.option === option && item.variant === variant,
+        );
+        if (existing) existing.quantity += quantity;
+        else loaded.push({ option, variant, quantity });
+      });
+
+      return loaded;
     } catch {
-      return {};
+      return [];
     }
   }
 
@@ -72,13 +101,14 @@
     ];
     let subtotal = 0;
 
-    Object.entries(cart).forEach(([option, quantity]) => {
+    cart.forEach(({ option, variant, quantity }) => {
       const product = products.get(option);
       if (!product) return;
       const lineTotal = product.price * quantity;
       subtotal += lineTotal;
+      const choice = variant ? ` (${product.variantLabel}: ${variant})` : "";
       messageLines.push(
-        `Opção ${option} — ${product.name}: ${quantity} x ${money(product.price)} = ${money(lineTotal)}`,
+        `Opção ${option} — ${product.name}${choice}: ${quantity} x ${money(product.price)} = ${money(lineTotal)}`,
       );
     });
 
@@ -91,10 +121,10 @@
 
   function renderCart() {
     itemList.replaceChildren();
-    const entries = Object.entries(cart).filter(
-      ([option, quantity]) => products.has(option) && quantity > 0,
+    const entries = cart.filter(
+      ({ option, quantity }) => products.has(option) && quantity > 0,
     );
-    const count = entries.reduce((total, [, quantity]) => total + quantity, 0);
+    const count = entries.reduce((total, { quantity }) => total + quantity, 0);
     let subtotal = 0;
 
     document.querySelectorAll("[data-cart-count]").forEach((node) => {
@@ -110,7 +140,7 @@
     emptyMessage.hidden = entries.length > 0;
     itemList.hidden = entries.length === 0;
 
-    entries.forEach(([option, quantity]) => {
+    entries.forEach(({ option, variant, quantity }) => {
       const product = products.get(option);
       const lineTotal = product.price * quantity;
       subtotal += lineTotal;
@@ -118,6 +148,7 @@
       const row = document.createElement("article");
       row.className = "cart-line";
       row.dataset.option = option;
+      row.dataset.variant = variant;
 
       const image = document.createElement("img");
       image.className = "cart-line-image";
@@ -136,6 +167,35 @@
       unitPrice.className = "cart-line-unit";
       unitPrice.textContent = `${money(product.price)} cada`;
       info.append(optionLabel, name, unitPrice);
+
+      if (product.variants.length) {
+        const choiceLabel = document.createElement("label");
+        choiceLabel.className = "cart-line-choice";
+        const choiceName = document.createElement("span");
+        choiceName.textContent = product.variantLabel;
+        const choiceSelect = document.createElement("select");
+        choiceSelect.className = "cart-variant-select";
+        choiceSelect.dataset.cartVariant = "";
+        choiceSelect.required = true;
+        choiceSelect.setAttribute(
+          "aria-label",
+          `${product.variantLabel} para ${product.name}`,
+        );
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Selecione uma opção";
+        choiceSelect.append(placeholder);
+        product.variants.forEach((variantOption) => {
+          const optionNode = document.createElement("option");
+          optionNode.value = variantOption;
+          optionNode.textContent = variantOption;
+          choiceSelect.append(optionNode);
+        });
+        choiceSelect.value = variant;
+        choiceLabel.append(choiceName, choiceSelect);
+        info.append(choiceLabel);
+      }
 
       const controls = document.createElement("div");
       controls.className = "cart-line-controls";
@@ -169,16 +229,24 @@
     });
 
     subtotalOutput.textContent = money(subtotal);
-    if (entries.length) {
+    const hasMissingChoice = entries.some(({ option, variant }) => {
+      const product = products.get(option);
+      return product.variants.length > 0 && !product.variants.includes(variant);
+    });
+    choiceWarning.hidden = !hasMissingChoice;
+
+    if (entries.length && !hasMissingChoice) {
       checkoutLink.href = whatsappUrl(orderMessage());
       checkoutLink.classList.remove("is-disabled");
       checkoutLink.removeAttribute("aria-disabled");
       checkoutLink.removeAttribute("tabindex");
+      delete checkoutLink.dataset.disabledReason;
     } else {
       checkoutLink.href = "#";
       checkoutLink.classList.add("is-disabled");
       checkoutLink.setAttribute("aria-disabled", "true");
       checkoutLink.tabIndex = -1;
+      checkoutLink.dataset.disabledReason = hasMissingChoice ? "choice" : "empty";
     }
   }
 
@@ -199,10 +267,25 @@
       const card = button.closest(".product-card[data-option]");
       if (!card || !products.has(card.dataset.option)) return;
       const option = card.dataset.option;
-      cart[option] = (cart[option] || 0) + 1;
+      const product = products.get(option);
+      const variantControl = card.querySelector("[data-product-variant]");
+      const variant = variantControl?.value || "";
+      if (product.variants.length && !product.variants.includes(variant)) {
+        variantControl.focus();
+        variantControl.reportValidity();
+        statusMessage.textContent = `Escolha ${product.variantLabel.toLowerCase()} antes de adicionar ${product.name} ao pedido.`;
+        return;
+      }
+
+      const existing = cart.find(
+        (item) => item.option === option && item.variant === variant,
+      );
+      if (existing) existing.quantity += 1;
+      else cart.push({ option, variant, quantity: 1 });
       saveCart();
       renderCart();
-      statusMessage.textContent = `${products.get(option).name} adicionado ao pedido.`;
+      const choice = variant ? `, ${product.variantLabel.toLowerCase()}: ${variant}` : "";
+      statusMessage.textContent = `${product.name}${choice} adicionado ao pedido.`;
     });
   });
 
@@ -211,14 +294,48 @@
     const row = button?.closest(".cart-line[data-option]");
     if (!button || !row) return;
 
-    const option = row.dataset.option;
+    const item = cart.find(
+      (entry) =>
+        entry.option === row.dataset.option && entry.variant === row.dataset.variant,
+    );
+    if (!item) return;
+
     if (button.dataset.cartAction === "increase") {
-      cart[option] = (cart[option] || 0) + 1;
+      item.quantity += 1;
     } else if (button.dataset.cartAction === "decrease") {
-      if (cart[option] <= 1) delete cart[option];
-      else cart[option] -= 1;
+      if (item.quantity <= 1) cart.splice(cart.indexOf(item), 1);
+      else item.quantity -= 1;
     } else if (button.dataset.cartAction === "remove") {
-      delete cart[option];
+      cart.splice(cart.indexOf(item), 1);
+    }
+
+    saveCart();
+    renderCart();
+  });
+
+  itemList.addEventListener("change", (event) => {
+    const select = event.target.closest("[data-cart-variant]");
+    const row = select?.closest(".cart-line[data-option]");
+    if (!select || !row) return;
+
+    const item = cart.find(
+      (entry) =>
+        entry.option === row.dataset.option && entry.variant === row.dataset.variant,
+    );
+    const product = products.get(row.dataset.option);
+    if (!item || !product) return;
+
+    const variant = select.value;
+    if (variant && !product.variants.includes(variant)) return;
+    const existing = cart.find(
+      (entry) =>
+        entry !== item && entry.option === item.option && entry.variant === variant,
+    );
+    if (existing) {
+      existing.quantity += item.quantity;
+      cart.splice(cart.indexOf(item), 1);
+    } else {
+      item.variant = variant;
     }
 
     saveCart();
@@ -236,7 +353,7 @@
   });
 
   document.querySelector("[data-clear-cart]")?.addEventListener("click", () => {
-    Object.keys(cart).forEach((option) => delete cart[option]);
+    cart.length = 0;
     saveCart();
     renderCart();
     statusMessage.textContent = "Pedido limpo.";
@@ -245,7 +362,14 @@
   checkoutLink.addEventListener("click", (event) => {
     if (checkoutLink.getAttribute("aria-disabled") === "true") {
       event.preventDefault();
-      statusMessage.textContent = "Adicione um produto antes de enviar o pedido.";
+      if (checkoutLink.dataset.disabledReason === "choice") {
+        statusMessage.textContent = "Escolha a versão ou o recheio de cada produto antes de enviar o pedido.";
+        const incompleteSelect = itemList.querySelector("[data-cart-variant]:invalid");
+        incompleteSelect?.focus();
+        incompleteSelect?.reportValidity();
+      } else {
+        statusMessage.textContent = "Adicione um produto antes de enviar o pedido.";
+      }
     }
   });
 
