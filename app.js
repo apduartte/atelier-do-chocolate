@@ -2,7 +2,16 @@
 
 (() => {
   const phoneNumber = "5511930248429";
-  const storageKey = "atelier-natal-2026-cart";
+  // Atualize o ano e os prazos desta campanha somente neste objeto.
+  const campaign = Object.freeze({
+    year: "2026",
+    deadlines: Object.freeze({
+      largeOrders: "17/12",
+      smallOrders: "20/12",
+    }),
+  });
+  const campaignTitle = `Catálogo de Natal ${campaign.year}`;
+  const storageKey = `atelier-natal-${campaign.year}-cart`;
   const cards = [...document.querySelectorAll(".product-card[data-option]")];
   const products = new Map(
     cards.map((card) => {
@@ -81,6 +90,50 @@
     }).format(value);
   }
 
+  function updateCampaignContent() {
+    const pageTitle = `Atelier do Chocolate | ${campaignTitle}`;
+    document.title = pageTitle;
+
+    const metadata = [
+      [
+        'meta[name="description"]',
+        `${campaignTitle} do Atelier do Chocolate, por Graça Almeida. Conheça 11 presentes artesanais e encomende pelo WhatsApp.`,
+      ],
+      ['meta[property="og:title"]', pageTitle],
+      [
+        'meta[property="og:description"]',
+        `Presentes artesanais com sabor e carinho. Veja as opções do ${campaignTitle} e encomende pelo WhatsApp.`,
+      ],
+    ];
+    metadata.forEach(([selector, content]) => {
+      const element = document.querySelector(selector);
+      if (element) element.setAttribute("content", content);
+    });
+
+    document.querySelectorAll("[data-campaign-title]").forEach((element) => {
+      element.textContent = campaignTitle;
+    });
+    document.querySelectorAll("[data-campaign-year]").forEach((element) => {
+      element.textContent = ` · ${campaign.year}`;
+    });
+
+    const deadlineText = `Pedidos grandes até ${campaign.deadlines.largeOrders} e pedidos menores até ${campaign.deadlines.smallOrders}.`;
+    document.querySelectorAll("[data-campaign-deadlines]").forEach((element) => {
+      element.textContent = deadlineText;
+    });
+
+    const structuredData = document.querySelector('script[type="application/ld+json"]');
+    if (structuredData) {
+      try {
+        const storeData = JSON.parse(structuredData.textContent);
+        storeData.description = `Presentes artesanais com sabor e carinho. ${campaignTitle}.`;
+        structuredData.textContent = JSON.stringify(storeData);
+      } catch {
+        // Keep the static structured data if it cannot be parsed.
+      }
+    }
+  }
+
   function makeButton(label, visibleText, action) {
     const button = document.createElement("button");
     button.type = "button";
@@ -97,7 +150,7 @@
 
   function orderMessage() {
     const messageLines = [
-      "Olá, Graça! Gostaria de fazer este pedido do Catálogo de Natal 2026:",
+      `Olá, Graça! Gostaria de fazer este pedido do ${campaignTitle}:`,
     ];
     let subtotal = 0;
 
@@ -379,9 +432,10 @@
 
   document.querySelectorAll("[data-whatsapp-generic]").forEach((link) => {
     link.href = whatsappUrl(
-      "Olá! Gostaria de fazer uma encomenda do Catálogo de Natal 2026 do Atelier do Chocolate.",
+      `Olá! Gostaria de fazer uma encomenda do ${campaignTitle} do Atelier do Chocolate.`,
     );
   });
 
+  updateCampaignContent();
   renderCart();
 })();
