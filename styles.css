@@ -323,7 +323,7 @@ summary:focus-visible {
 
 .product-includes-title {
   margin: 0 0 10px;
-  color: var(--gold);
+  color: #806333;
   font: 700 12px / 1.4 var(--sans);
   letter-spacing: 0.14em;
   text-transform: uppercase;
