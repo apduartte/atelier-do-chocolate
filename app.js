@@ -155,6 +155,7 @@
     const messageLines = [
       `Olá, Graça! Gostaria de fazer este pedido do ${campaignTitle}:`,
     ];
+    if (window.atelierOrigem) messageLines.push(`Vi no: ${window.atelierOrigem}`);
     let subtotal = 0;
 
     cart.forEach(({ option, variant, quantity }) => {
@@ -434,8 +435,9 @@
   });
 
   document.querySelectorAll("[data-whatsapp-generic]").forEach((link) => {
+    const origin = window.atelierOrigem ? ` (Vi no ${window.atelierOrigem})` : "";
     link.href = whatsappUrl(
-      `Olá! Gostaria de fazer uma encomenda do ${campaignTitle} do Atelier do Chocolate.`,
+      `Olá! Gostaria de fazer uma encomenda do ${campaignTitle} do Atelier do Chocolate.${origin}`,
     );
   });
 
