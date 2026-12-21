@@ -6,8 +6,8 @@
   const campaign = Object.freeze({
     year: "2026",
     deadlines: Object.freeze({
-      largeOrders: "17/12",
-      smallOrders: "20/12",
+      largeOrders: "23/12",
+      smallOrders: "23/12",
     }),
   });
   const campaignTitle = `Catálogo de Natal ${campaign.year}`;
@@ -120,7 +120,11 @@
       element.textContent = ` · ${campaign.year}`;
     });
 
-    const deadlineText = `Pedidos grandes até ${campaign.deadlines.largeOrders} e pedidos menores até ${campaign.deadlines.smallOrders}.`;
+    const { largeOrders, smallOrders } = campaign.deadlines;
+    const deadlineText =
+      largeOrders === smallOrders
+        ? `Encomendas até ${smallOrders}.`
+        : `Pedidos grandes até ${largeOrders} e pedidos menores até ${smallOrders}.`;
     document.querySelectorAll("[data-campaign-deadlines]").forEach((element) => {
       element.textContent = deadlineText;
     });
