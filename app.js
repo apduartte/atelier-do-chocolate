@@ -2,13 +2,9 @@
 
 (() => {
   const phoneNumber = "5511930248429";
-  // Atualize o ano e os prazos desta campanha somente neste objeto.
+  // Atualize o ano desta campanha somente neste objeto.
   const campaign = Object.freeze({
     year: "2026",
-    deadlines: Object.freeze({
-      largeOrders: "23/12",
-      smallOrders: "23/12",
-    }),
   });
   const campaignTitle = `Catálogo de Natal ${campaign.year}`;
   const storageKey = `atelier-natal-${campaign.year}-cart`;
@@ -120,11 +116,7 @@
       element.textContent = ` · ${campaign.year}`;
     });
 
-    const { largeOrders, smallOrders } = campaign.deadlines;
-    const deadlineText =
-      largeOrders === smallOrders
-        ? `Encomendas até ${smallOrders}.`
-        : `Pedidos grandes até ${largeOrders} e pedidos menores até ${smallOrders}.`;
+    const deadlineText = "Consulte a disponibilidade pelo WhatsApp.";
     document.querySelectorAll("[data-campaign-deadlines]").forEach((element) => {
       element.textContent = deadlineText;
     });
