@@ -1202,3 +1202,60 @@ summary:focus-visible {
     cursor: pointer;
   }
 }
+
+/* Aviso e preferências de medição (medicao.js) */
+.measure-notice {
+  position: fixed;
+  z-index: 40;
+  right: 16px;
+  bottom: 16px;
+  max-width: 420px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 10px 30px rgba(74, 44, 32, 0.18);
+}
+
+.measure-notice p {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.measure-notice div {
+  display: flex;
+  gap: 10px;
+}
+
+.measure-notice button {
+  flex: 1;
+  min-height: 44px;
+  border: 1px solid var(--cocoa);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cocoa);
+  font: 700 0.95rem var(--sans);
+  cursor: pointer;
+}
+
+.measure-preferences {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .measure-notice {
+    right: 12px;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    left: 12px;
+    max-width: none;
+  }
+}

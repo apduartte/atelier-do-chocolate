@@ -116,7 +116,7 @@
       element.textContent = ` · ${campaign.year}`;
     });
 
-    const deadlineText = "Consulte a disponibilidade pelo WhatsApp.";
+    const deadlineText = "Consulte pelo WhatsApp o que está disponível hoje.";
     document.querySelectorAll("[data-campaign-deadlines]").forEach((element) => {
       element.textContent = deadlineText;
     });
@@ -337,6 +337,7 @@
       else cart.push({ option, variant, quantity: 1 });
       saveCart();
       renderCart();
+      window.atelierMedir?.("adicionar_ao_pedido", { produto: product.name });
       const choice = variant ? `, ${product.variantLabel.toLowerCase()}: ${variant}` : "";
       statusMessage.textContent = `${product.name}${choice} adicionado ao pedido.`;
     });
@@ -433,7 +434,7 @@
   document.querySelectorAll("[data-whatsapp-generic]").forEach((link) => {
     const origin = window.atelierOrigem ? ` (Vi no ${window.atelierOrigem})` : "";
     link.href = whatsappUrl(
-      `Olá! Gostaria de fazer uma encomenda do ${campaignTitle} do Atelier do Chocolate.${origin}`,
+      `Olá, Graça! Quais chocolates estão disponíveis hoje, véspera de Natal?${origin}`,
     );
   });
 
