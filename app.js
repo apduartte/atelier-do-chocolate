@@ -2,12 +2,7 @@
 
 (() => {
   const phoneNumber = "5511930248429";
-  // Atualize o ano desta campanha somente neste objeto.
-  const campaign = Object.freeze({
-    year: "2026",
-  });
-  const campaignTitle = `Catálogo de Natal ${campaign.year}`;
-  const storageKey = `atelier-natal-${campaign.year}-cart`;
+  const storageKey = "atelier-cart";
   const cards = [...document.querySelectorAll(".product-card[data-option]")];
   const products = new Map(
     cards.map((card) => {
@@ -89,50 +84,6 @@
     }).format(value);
   }
 
-  function updateCampaignContent() {
-    const pageTitle = `Chocolates artesanais de Natal ${campaign.year} | Atelier do Chocolate`;
-    document.title = pageTitle;
-
-    const metadata = [
-      [
-        'meta[name="description"]',
-        `Catálogo de Natal ${campaign.year} do Atelier do Chocolate, com barras e kits artesanais sob encomenda em São Paulo e ABC Paulista. Veja 11 opções e peça pelo WhatsApp.`,
-      ],
-      ['meta[property="og:title"]', pageTitle],
-      [
-        'meta[property="og:description"]',
-        `Conheça 11 chocolates e kits artesanais de Natal, sob encomenda em São Paulo e ABC Paulista. Consulte preços e peça pelo WhatsApp.`,
-      ],
-    ];
-    metadata.forEach(([selector, content]) => {
-      const element = document.querySelector(selector);
-      if (element) element.setAttribute("content", content);
-    });
-
-    document.querySelectorAll("[data-campaign-title]").forEach((element) => {
-      element.textContent = campaignTitle;
-    });
-    document.querySelectorAll("[data-campaign-year]").forEach((element) => {
-      element.textContent = ` · ${campaign.year}`;
-    });
-
-    const deadlineText = "Consulte pelo WhatsApp o que está disponível hoje.";
-    document.querySelectorAll("[data-campaign-deadlines]").forEach((element) => {
-      element.textContent = deadlineText;
-    });
-
-    const structuredData = document.querySelector('script[type="application/ld+json"]');
-    if (structuredData) {
-      try {
-        const storeData = JSON.parse(structuredData.textContent);
-        storeData.description = `Chocolates artesanais e presentes do catálogo de Natal ${campaign.year}, sob encomenda em São Paulo e no ABC Paulista.`;
-        structuredData.textContent = JSON.stringify(storeData);
-      } catch {
-        // Keep the static structured data if it cannot be parsed.
-      }
-    }
-  }
-
   function makeButton(label, visibleText, action) {
     const button = document.createElement("button");
     button.type = "button";
@@ -149,7 +100,7 @@
 
   function orderMessage() {
     const messageLines = [
-      `Olá, Graça! Gostaria de fazer este pedido do ${campaignTitle}:`,
+      "Olá, Graça! Gostaria de fazer este pedido do catálogo:",
     ];
     if (window.atelierOrigem) messageLines.push(`Vi no: ${window.atelierOrigem}`);
     let subtotal = 0;
@@ -434,10 +385,9 @@
   document.querySelectorAll("[data-whatsapp-generic]").forEach((link) => {
     const origin = window.atelierOrigem ? ` (Vi no ${window.atelierOrigem})` : "";
     link.href = whatsappUrl(
-      `Olá, Graça! Quais chocolates estão disponíveis hoje, véspera de Natal?${origin}`,
+      `Olá! Gostaria de fazer uma encomenda do Atelier do Chocolate.${origin}`,
     );
   });
 
-  updateCampaignContent();
   renderCart();
 })();
